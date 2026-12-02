@@ -1,46 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آب‌وهوای امروز | Weather App</title>
+    <meta
+      name="description"
+      content="دما، وضعیت هوا و کمینه و بیشینه‌ی دمای امروز"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>آب‌وهوای امروز | Weather App</title>
-  <meta name="description" content="دما، وضعیت هوا و کمینه و بیشینه‌ی دمای امروز">
-  <link rel="stylesheet" href="./css/style.css">
-  <script src="./js/app.js" defer></script>
-</head>
-
-<body>
-  <header class="top-bar">
-    <div class="search-box">
-      <div class="search-box__icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path
-            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
+  <body>
+    <header class="top-bar">
+      <div class="search-box">
+        <div class="search-box__icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+            />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <input
+          class="search-box__input"
+          type="search"
+          id="city-search"
+          name="city"
+          placeholder="تهران، تهران"
+          aria-label="جستجوی شهر"
+        />
       </div>
-      <input class="search-box__input" type="search" id="city-search" name="city" placeholder="تهران، تهران"
-        aria-label="جستجوی شهر">
-    </div>
-    <p class="top-bar__date">سه‌شنبه ۱۴ شهریور</p>
-  </header>
+      <p class="top-bar__date">سه‌شنبه ۱۴ شهریور</p>
+    </header>
 
-  <main>
-    <section class="current">
-      <img class="current__icon" src="./img/icon/SunCloud.svg" alt="آیکون وضعیت هوا" width="224" height="224">
+    <main>
+      <section class="current">
+        <img
+          class="current__icon"
+          src="./img/icon/SunCloud.svg"
+          alt="آیکون وضعیت هوا"
+          width="224"
+          height="224"
+        />
 
-      <p class="current__temp"><span id="temperature">--</span>°</p>
+        <p class="current__temp"><span id="temperature">--</span>°</p>
 
-      <p class="current__description" id="description">در حال بارگذاری...</p>
+        <p class="current__description" id="description">در حال بارگذاری...</p>
 
-      <div class="current__range">
-        <span class="current__max"><span id="maxTemperature">--</span>° حداکثر</span>
-        <span class="current__min"><span id="minTemperature">--</span>° حداقل</span>
-      </div>
-    </section>
-  </main>
-</body>
-
+        <div class="current__range">
+          <span class="current__max"
+            ><span id="maxTemperature">--</span>° حداکثر</span
+          >
+          <span class="current__min"
+            ><span id="minTemperature">--</span>° حداقل</span
+          >
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
