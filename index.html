@@ -1,16 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather App</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <script src="./js/app.js" defer></script>
-</head>
-<body>
-  <main>
-    <h1 id="title">اپلیکیشن آب‌وهوا</h1>
-    <p id="message">در حال آماده‌سازی...</p>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آب‌وهوای امروز | Weather App</title>
+    <meta
+      name="description"
+      content="دما، وضعیت هوا و کمینه و بیشینه‌ی دمای امروز"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+
+  <body>
+    <header class="top-bar">
+      <div class="search-box">
+        <div class="search-box__icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+            />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+
+        <input
+          class="search-box__input"
+          type="search"
+          id="city-search"
+          name="city"
+          placeholder="نام شهر را وارد کنید"
+          aria-label="انتخاب شهر"
+        />
+
+        <div id="city-list" hidden>
+          <button type="button" data-city-index="0">
+            <img src="./img/icon/Vector.svg" alt="" />
+            <span>تهران، تهران</span>
+          </button>
+
+          <button type="button" data-city-index="1">
+            <img src="./img/icon/Vector.svg" alt="" />
+            <span>اصفهان، اصفهان</span>
+          </button>
+
+          <button type="button" data-city-index="2">
+            <img src="./img/icon/Vector.svg" alt="" />
+            <span>شیراز، فارس</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="top-bar__date">سه‌شنبه ۱۴ شهریور</p>
+    </header>
+
+    <main>
+      <div class="weather-layout">
+        <section class="current">
+          <img
+            class="current__icon"
+            id="current-icon"
+            src="./img/icon/SunCloud.svg"
+            alt="آیکون وضعیت هوا"
+            width="224"
+            height="224"
+          />
+          <p class="current__temp"><span id="temperature">--</span>°</p>
+
+          <p class="current__description" id="description">
+            در حال بارگذاری...
+          </p>
+
+          <div class="current__range">
+            <span class="current__max">
+              <span id="maxTemperature">--</span>° حداکثر
+            </span>
+
+            <span class="current__min">
+              <span id="minTemperature">--</span>° حداقل
+            </span>
+          </div>
+        </section>
+
+        <section class="forecast">
+          <div class="forecast__header">
+            <img src="./img/icon/calender.png" class="forecast_icon" alt="" />
+            <h2 class="forecast__title">پیش‌بینی روزهای آینده</h2>
+          </div>
+
+          <div class="forecast__list" id="forecast-list"></div>
+        </section>
+      </div>
+    </main>
+  </body>
 </html>
