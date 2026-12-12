@@ -341,3 +341,9 @@ body {
 #city-list button:hover {
   background: var(--city-option-hover);
 }
+
+#city-list p {
+  margin: 0;
+  color: var(--city-option-text);
+  font-size: var(--city-option-font-size);
+}

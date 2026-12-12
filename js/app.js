@@ -215,6 +215,15 @@ function renderCityOptions(searchValue = "") {
     return city.name.includes(searchValue.trim());
   });
 
+if (filteredCities.length === 0) {
+  const message = document.createElement("p");
+  message.textContent = "شهر مورد نظر پیدا نشد";
+
+  cityList.appendChild(message);
+  cityList.hidden = false;
+  return;
+}
+
   for (const city of filteredCities) {
     const cityButton = document.createElement("button");
     cityButton.type = "button";
