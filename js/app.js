@@ -1,59 +1,57 @@
-const weather = {
-  temperature: 14,
-  description: "باران ملایم",
-  maxTemperature: 18,
-  minTemperature: 11,
-  icon: "./img/icon/CloudlittleRain.svg",
-};
-
-const forecast = [
-  {
-    day: "چهارشنبه",
-    icon: "./img/icon/CloudlittleRain.svg",
-    maxTemperature: 18,
-    minTemperature: 11,
-  },
-  {
-    day: "پنج‌شنبه",
-    icon: "./img/icon/CloudmidRain.svg",
-    maxTemperature: 15,
-    minTemperature: 10,
-  },
-  {
-    day: "جمعه",
-    icon: "./img/icon/Cloud3Zap.svg",
-    maxTemperature: 12,
-    minTemperature: 7,
-  },
-  {
-    day: "شنبه",
-    icon: "./img/icon/CloudAngledRain.svg",
-    maxTemperature: 9,
-    minTemperature: 5,
-  },
-  {
-    day: "یک‌شنبه",
-    icon: "./img/icon/SunCloudMidRain.svg",
-    maxTemperature: 14,
-    minTemperature: 11,
-  },
-  {
-    day: "دوشنبه",
-    icon: "./img/icon/SunCloudHailstone.svg",
-    maxTemperature: 24,
-    minTemperature: 17,
-  },
-];
 
 const cities = [
   {
     name: "تهران",
-    weather: weather,
-    forecast: forecast,
+    current: {
+      temperature: 14,
+      description: "باران ملایم",
+      maxTemperature: 18,
+      minTemperature: 11,
+      icon: "./img/icon/CloudlittleRain.svg",
+    },
+    forecast: [
+      {
+        day: "چهارشنبه",
+        icon: "./img/icon/CloudlittleRain.svg",
+        maxTemperature: 18,
+        minTemperature: 11,
+      },
+      {
+        day: "پنج‌شنبه",
+        icon: "./img/icon/CloudmidRain.svg",
+        maxTemperature: 15,
+        minTemperature: 10,
+      },
+      {
+        day: "جمعه",
+        icon: "./img/icon/Cloud3Zap.svg",
+        maxTemperature: 12,
+        minTemperature: 7,
+      },
+      {
+        day: "شنبه",
+        icon: "./img/icon/CloudAngledRain.svg",
+        maxTemperature: 9,
+        minTemperature: 5,
+      },
+      {
+        day: "یک‌شنبه",
+        icon: "./img/icon/SunCloudMidRain.svg",
+        maxTemperature: 14,
+        minTemperature: 11,
+      },
+      {
+        day: "دوشنبه",
+        icon: "./img/icon/SunCloudHailstone.svg",
+        maxTemperature: 24,
+        minTemperature: 17,
+      },
+    ],
   },
+
   {
     name: "اصفهان",
-    weather: {
+    current: {
       temperature: 20,
       description: "آفتابی",
       maxTemperature: 25,
@@ -99,9 +97,10 @@ const cities = [
       },
     ],
   },
+
   {
     name: "شیراز",
-    weather: {
+    current: {
       temperature: 14,
       description: "ابری همراه با رعدوبرق",
       maxTemperature: 17,
@@ -204,8 +203,9 @@ function renderForecast(forecastData) {
   }
 }
 
-renderCurrent(weather);
-renderForecast(forecast);
+renderCurrent(cities[0].current);
+renderForecast(cities[0].forecast);
+
 citySearch.value = cities[0].name;
 
 function renderCityOptions(searchValue = "") {
@@ -215,14 +215,14 @@ function renderCityOptions(searchValue = "") {
     return city.name.includes(searchValue.trim());
   });
 
-if (filteredCities.length === 0) {
-  const message = document.createElement("p");
-  message.textContent = "شهر مورد نظر پیدا نشد";
+  if (filteredCities.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "شهر مورد نظر پیدا نشد";
 
-  cityList.appendChild(message);
-  cityList.hidden = false;
-  return;
-}
+    cityList.appendChild(message);
+    cityList.hidden = false;
+    return;
+  }
 
   for (const city of filteredCities) {
     const cityButton = document.createElement("button");
@@ -241,7 +241,7 @@ if (filteredCities.length === 0) {
     cityButton.addEventListener("click", function () {
       citySearch.value = city.name;
 
-      renderCurrent(city.weather);
+      renderCurrent(city.current);
       renderForecast(city.forecast);
 
       cityList.hidden = true;
