@@ -1,152 +1,146 @@
 
-const cities = [
-  {
-    name: "تهران",
-    current: {
+const weather = {
+  cities: [
+    {
+      name: "تهران",
       temperature: 14,
       description: "باران ملایم",
       maxTemperature: 18,
       minTemperature: 11,
       icon: "./img/icon/CloudlittleRain.svg",
+      forecast: [
+        {
+          day: "چهارشنبه",
+          icon: "./img/icon/CloudlittleRain.svg",
+          maxTemperature: 18,
+          minTemperature: 11,
+        },
+        {
+          day: "پنج‌شنبه",
+          icon: "./img/icon/CloudmidRain.svg",
+          maxTemperature: 15,
+          minTemperature: 10,
+        },
+        {
+          day: "جمعه",
+          icon: "./img/icon/Cloud3Zap.svg",
+          maxTemperature: 12,
+          minTemperature: 7,
+        },
+        {
+          day: "شنبه",
+          icon: "./img/icon/CloudAngledRain.svg",
+          maxTemperature: 9,
+          minTemperature: 5,
+        },
+        {
+          day: "یک‌شنبه",
+          icon: "./img/icon/SunCloudMidRain.svg",
+          maxTemperature: 14,
+          minTemperature: 11,
+        },
+        {
+          day: "دوشنبه",
+          icon: "./img/icon/SunCloudHailstone.svg",
+          maxTemperature: 24,
+          minTemperature: 17,
+        },
+      ],
     },
-    forecast: [
-      {
-        day: "چهارشنبه",
-        icon: "./img/icon/CloudlittleRain.svg",
-        maxTemperature: 18,
-        minTemperature: 11,
-      },
-      {
-        day: "پنج‌شنبه",
-        icon: "./img/icon/CloudmidRain.svg",
-        maxTemperature: 15,
-        minTemperature: 10,
-      },
-      {
-        day: "جمعه",
-        icon: "./img/icon/Cloud3Zap.svg",
-        maxTemperature: 12,
-        minTemperature: 7,
-      },
-      {
-        day: "شنبه",
-        icon: "./img/icon/CloudAngledRain.svg",
-        maxTemperature: 9,
-        minTemperature: 5,
-      },
-      {
-        day: "یک‌شنبه",
-        icon: "./img/icon/SunCloudMidRain.svg",
-        maxTemperature: 14,
-        minTemperature: 11,
-      },
-      {
-        day: "دوشنبه",
-        icon: "./img/icon/SunCloudHailstone.svg",
-        maxTemperature: 24,
-        minTemperature: 17,
-      },
-    ],
-  },
-
-  {
-    name: "اصفهان",
-    current: {
+    {
+      name: "اصفهان",
       temperature: 20,
       description: "آفتابی",
       maxTemperature: 25,
       minTemperature: 14,
       icon: "./img/icon/Sun.svg",
+      forecast: [
+        {
+          day: "چهارشنبه",
+          icon: "./img/icon/Sun.svg",
+          maxTemperature: 25,
+          minTemperature: 14,
+        },
+        {
+          day: "پنج‌شنبه",
+          icon: "./img/icon/Cloud3Zap.svg",
+          maxTemperature: 23,
+          minTemperature: 13,
+        },
+        {
+          day: "جمعه",
+          icon: "./img/icon/CloudlittleRain.svg",
+          maxTemperature: 21,
+          minTemperature: 12,
+        },
+        {
+          day: "شنبه",
+          icon: "./img/icon/CloudmidRain.svg",
+          maxTemperature: 19,
+          minTemperature: 11,
+        },
+        {
+          day: "یک‌شنبه",
+          icon: "./img/icon/SunCloudHailstone.svg",
+          maxTemperature: 22,
+          minTemperature: 13,
+        },
+        {
+          day: "دوشنبه",
+          icon: "./img/icon/CloudAngledRain.svg",
+          maxTemperature: 24,
+          minTemperature: 15,
+        },
+      ],
     },
-    forecast: [
-      {
-        day: "چهارشنبه",
-        icon: "./img/icon/Sun.svg",
-        maxTemperature: 25,
-        minTemperature: 14,
-      },
-      {
-        day: "پنج‌شنبه",
-        icon: "./img/icon/Cloud3Zap.svg",
-        maxTemperature: 23,
-        minTemperature: 13,
-      },
-      {
-        day: "جمعه",
-        icon: "./img/icon/CloudlittleRain.svg",
-        maxTemperature: 21,
-        minTemperature: 12,
-      },
-      {
-        day: "شنبه",
-        icon: "./img/icon/CloudmidRain.svg",
-        maxTemperature: 19,
-        minTemperature: 11,
-      },
-      {
-        day: "یک‌شنبه",
-        icon: "./img/icon/SunCloudHailstone.svg",
-        maxTemperature: 22,
-        minTemperature: 13,
-      },
-      {
-        day: "دوشنبه",
-        icon: "./img/icon/CloudAngledRain.svg",
-        maxTemperature: 24,
-        minTemperature: 15,
-      },
-    ],
-  },
-
-  {
-    name: "شیراز",
-    current: {
+    {
+      name: "شیراز",
       temperature: 14,
       description: "ابری همراه با رعدوبرق",
       maxTemperature: 17,
       minTemperature: 9,
       icon: "./img/icon/Cloud3Zap.svg",
+      forecast: [
+        {
+          day: "چهارشنبه",
+          icon: "./img/icon/CloudAngledRain.svg",
+          maxTemperature: 20,
+          minTemperature: 11,
+        },
+        {
+          day: "پنج‌شنبه",
+          icon: "./img/icon/CloudlittleRain.svg",
+          maxTemperature: 18,
+          minTemperature: 10,
+        },
+        {
+          day: "جمعه",
+          icon: "./img/icon/Cloud3Zap.svg",
+          maxTemperature: 16,
+          minTemperature: 9,
+        },
+        {
+          day: "شنبه",
+          icon: "./img/icon/SunCloud.svg",
+          maxTemperature: 21,
+          minTemperature: 12,
+        },
+        {
+          day: "یک‌شنبه",
+          icon: "./img/icon/Sun.svg",
+          maxTemperature: 24,
+          minTemperature: 14,
+        },
+        {
+          day: "دوشنبه",
+          icon: "./img/icon/SunCloud.svg",
+          maxTemperature: 23,
+          minTemperature: 13,
+        },
+      ],
     },
-    forecast: [
-      {
-        day: "چهارشنبه",
-        icon: "./img/icon/CloudAngledRain.svg",
-        maxTemperature: 20,
-        minTemperature: 11,
-      },
-      {
-        day: "پنج‌شنبه",
-        icon: "./img/icon/CloudlittleRain.svg",
-        maxTemperature: 18,
-        minTemperature: 10,
-      },
-      {
-        day: "جمعه",
-        icon: "./img/icon/Cloud3Zap.svg",
-        maxTemperature: 16,
-        minTemperature: 9,
-      },
-      {
-        day: "شنبه",
-        icon: "./img/icon/SunCloud.svg",
-        maxTemperature: 21,
-        minTemperature: 12,
-      },
-      {
-        day: "یک‌شنبه",
-        icon: "./img/icon/Sun.svg",
-        maxTemperature: 24,
-        minTemperature: 14,
-      },
-      {
-        day: "دوشنبه",
-        icon: "./img/icon/SunCloud.svg",
-        maxTemperature: 23,
-        minTemperature: 13,
-      },
-    ],
-  },
-];
+  ],
+};
 
 const forecastList = document.querySelector("#forecast-list");
 const citySearch = document.querySelector("#city-search");
@@ -203,15 +197,14 @@ function renderForecast(forecastData) {
   }
 }
 
-renderCurrent(cities[0].current);
-renderForecast(cities[0].forecast);
-
-citySearch.value = cities[0].name;
+renderCurrent(weather.cities[0]);
+renderForecast(weather.cities[0].forecast);
+citySearch.value = weather.cities[0].name;
 
 function renderCityOptions(searchValue = "") {
   cityList.innerHTML = "";
 
-  const filteredCities = cities.filter(function (city) {
+  const filteredCities = weather.cities.filter(function (city) {
     return city.name.includes(searchValue.trim());
   });
 
@@ -241,7 +234,7 @@ function renderCityOptions(searchValue = "") {
     cityButton.addEventListener("click", function () {
       citySearch.value = city.name;
 
-      renderCurrent(city.current);
+      renderCurrent(city);
       renderForecast(city.forecast);
 
       cityList.hidden = true;
