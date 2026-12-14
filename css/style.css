@@ -87,6 +87,9 @@
   --city-location-icon-height: 22px;
 
   --city-option-hover: #ceebf944;
+
+  --weather-state-min-height: 448px;
+  --loading-icon-size: 64px;
 }
 
 * {
@@ -346,4 +349,54 @@ body {
   margin: 0;
   color: var(--city-option-text);
   font-size: var(--city-option-font-size);
+}
+
+.weather-layout {
+  display: flex;
+  position: relative;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--weather-state-min-height);
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.loading img {
+  width: var(--loading-icon-size);
+  height: var(--loading-icon-size);
+}
+
+.weather-layout.is-loading .current,
+.weather-layout.is-loading .forecast {
+  visibility: hidden;
+}
+
+.weather-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--weather-state-min-height);
+  text-align: center;
+}
+
+.weather-error[hidden] {
+  display: none;
+}
+
+.weather-layout.is-error .current,
+.weather-layout.is-error .forecast {
+  visibility: hidden;
 }
