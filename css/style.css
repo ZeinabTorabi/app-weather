@@ -89,7 +89,7 @@
   --city-option-hover: #ceebf944;
 
   --weather-state-min-height: 448px;
-  --loading-icon-size: 64px; 
+  --loading-icon-size: 64px;
 }
 
 * {
@@ -350,9 +350,6 @@ body {
   color: var(--city-option-text);
   font-size: var(--city-option-font-size);
 }
-
-
-
 
 .weather-layout {
   display: flex;

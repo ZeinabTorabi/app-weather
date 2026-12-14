@@ -1,14 +1,13 @@
-
 const cities = [
   {
     name: "تهران",
     latitude: 35.6892,
-    longitude: 51.3890,
+    longitude: 51.389,
   },
   {
     name: "اصفهان",
     latitude: 32.6546,
-    longitude: 51.6680,
+    longitude: 51.668,
   },
   {
     name: "شیراز",
@@ -74,8 +73,7 @@ function renderCurrent(weatherData) {
   document.querySelector("#temperature").textContent =
     weatherData.temperature.toLocaleString("fa-IR");
 
-  document.querySelector("#description").textContent =
-    weatherData.description;
+  document.querySelector("#description").textContent = weatherData.description;
 
   document.querySelector("#maxTemperature").textContent =
     weatherData.maxTemperature.toLocaleString("fa-IR");
@@ -142,8 +140,6 @@ async function getWeather(city) {
       return;
     }
 
-    
-
     const weatherData = {
       temperature: data.current.temperature_2m,
       description: getWeatherDescription(data.current.weather_code),
@@ -169,7 +165,6 @@ async function getWeather(city) {
     renderForecast(forecastData);
 
     hideLoading();
-
   } catch (error) {
     if (currentRequest !== requestNumber) {
       return;
