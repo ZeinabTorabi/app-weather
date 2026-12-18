@@ -1,3 +1,4 @@
+
 const cities = [
   {
     name: "تهران",
@@ -192,6 +193,7 @@ function renderCityOptions(searchValue = "") {
 
     cityList.appendChild(message);
     cityList.hidden = false;
+    document.body.classList.add("is-search-open");
     return;
   }
 
@@ -212,12 +214,14 @@ function renderCityOptions(searchValue = "") {
     cityButton.addEventListener("click", function () {
       citySearch.value = city.name;
       cityList.hidden = true;
+      document.body.classList.remove("is-search-open");
 
       getWeather(city);
     });
   }
 
   cityList.hidden = false;
+  document.body.classList.add("is-search-open");
 }
 
 citySearch.addEventListener("click", function () {
@@ -231,6 +235,7 @@ citySearch.addEventListener("input", function () {
 document.addEventListener("click", function (event) {
   if (!event.target.closest(".search-box")) {
     cityList.hidden = true;
+    document.body.classList.remove("is-search-open");
   }
 });
 
