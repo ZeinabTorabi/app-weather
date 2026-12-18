@@ -90,6 +90,20 @@
 
   --weather-state-min-height: 448px;
   --loading-icon-size: 64px;
+
+  --retry-padding-block: 8px;
+  --retry-padding-inline: 24px;
+  --retry-radius: 20px;
+  --retry-font-size: 15px;
+  --retry-font-weight: 600;
+  --retry-text-color: #ffffff;
+  --retry-bg: rgba(255, 255, 255, 0.08);
+  --retry-border: rgba(255, 255, 255, 0.25);
+  --retry-hover-bg: rgba(255, 255, 255, 0.16);
+  --retry-transition: 0.3s ease;
+
+  
+  
 }
 
 * {
@@ -416,4 +430,21 @@ body.is-search-open::before {
 
 .search-box {
   position: relative;
+}
+
+.weather-error__retry {
+  padding: var(--retry-padding-block) var(--retry-padding-inline);
+  border: 1px solid var(--retry-border);
+  border-radius: var(--retry-radius);
+  background: var(--retry-bg);
+  color: var(--retry-text-color);
+  font-family: inherit;
+  font-size: var(--retry-font-size);
+  font-weight: var(--retry-font-weight);
+  cursor: pointer;
+  transition: background var(--retry-transition);
+}
+
+.weather-error__retry:hover {
+  background: var(--retry-hover-bg);
 }

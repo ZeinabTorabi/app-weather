@@ -17,12 +17,14 @@ const cities = [
   },
 ];
 
+let selectedCity = cities[0];
 const forecastList = document.querySelector("#forecast-list");
 const citySearch = document.querySelector("#city-search");
 const cityList = document.querySelector("#city-list");
 const weatherLayout = document.querySelector(".weather-layout");
 const loading = document.querySelector(".loading");
 const weatherError = document.querySelector(".weather-error");
+const retryButton = document.querySelector("#retry-button");
 
 function getWeatherIcon(code) {
   if (code === 0) return "./img/icon/Sun.svg";
@@ -212,6 +214,8 @@ function renderCityOptions(searchValue = "") {
     cityList.appendChild(cityButton);
 
     cityButton.addEventListener("click", function () {
+      selectedCity = city;
+      getWeather(city);
       citySearch.value = city.name;
       cityList.hidden = true;
       document.body.classList.remove("is-search-open");
@@ -241,3 +245,7 @@ document.addEventListener("click", function (event) {
 
 citySearch.value = cities[0].name;
 getWeather(cities[0]);
+
+retryButton.addEventListener("click", function () {
+  getWeather(selectedCity);
+});
