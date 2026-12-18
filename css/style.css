@@ -127,9 +127,12 @@ body {
 
 .top-bar__date {
   margin: 0;
+  position: relative;
+  z-index: auto;
   font-size: var(--font-size-date);
   font-weight: var(--font-weight-light);
 }
+
 
 .search-box {
   position: relative;
@@ -141,6 +144,8 @@ body {
   padding-inline: 16px;
   border: var(--search-border-width) solid var(--color-border);
   border-radius: var(--search-radius);
+  position: relative;
+  z-index: 11;
 }
 
 .search-box__icon {
@@ -399,4 +404,16 @@ body {
 .weather-layout.is-error .current,
 .weather-layout.is-error .forecast {
   visibility: hidden;
+}
+
+body.is-search-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.search-box {
+  position: relative;
 }
