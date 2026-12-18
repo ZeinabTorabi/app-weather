@@ -101,9 +101,6 @@
   --retry-border: rgba(255, 255, 255, 0.25);
   --retry-hover-bg: rgba(255, 255, 255, 0.16);
   --retry-transition: 0.3s ease;
-
-  
-  
 }
 
 * {
@@ -146,7 +143,6 @@ body {
   font-size: var(--font-size-date);
   font-weight: var(--font-weight-light);
 }
-
 
 .search-box {
   position: relative;

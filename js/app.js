@@ -1,4 +1,3 @@
-
 const cities = [
   {
     name: "تهران",
