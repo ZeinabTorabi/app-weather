@@ -87,6 +87,20 @@
   --city-location-icon-height: 22px;
 
   --city-option-hover: #ceebf944;
+
+  --weather-state-min-height: 448px;
+  --loading-icon-size: 64px;
+
+  --retry-padding-block: 8px;
+  --retry-padding-inline: 24px;
+  --retry-radius: 20px;
+  --retry-font-size: 15px;
+  --retry-font-weight: 600;
+  --retry-text-color: #ffffff;
+  --retry-bg: rgba(255, 255, 255, 0.08);
+  --retry-border: rgba(255, 255, 255, 0.25);
+  --retry-hover-bg: rgba(255, 255, 255, 0.16);
+  --retry-transition: 0.3s ease;
 }
 
 * {
@@ -124,6 +138,8 @@ body {
 
 .top-bar__date {
   margin: 0;
+  position: relative;
+  z-index: auto;
   font-size: var(--font-size-date);
   font-weight: var(--font-weight-light);
 }
@@ -138,6 +154,8 @@ body {
   padding-inline: 16px;
   border: var(--search-border-width) solid var(--color-border);
   border-radius: var(--search-radius);
+  position: relative;
+  z-index: 11;
 }
 
 .search-box__icon {
@@ -346,4 +364,83 @@ body {
   margin: 0;
   color: var(--city-option-text);
   font-size: var(--city-option-font-size);
+}
+
+.weather-layout {
+  display: flex;
+  position: relative;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--weather-state-min-height);
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.loading img {
+  width: var(--loading-icon-size);
+  height: var(--loading-icon-size);
+}
+
+.weather-layout.is-loading .current,
+.weather-layout.is-loading .forecast {
+  visibility: hidden;
+}
+
+.weather-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--weather-state-min-height);
+  text-align: center;
+}
+
+.weather-error[hidden] {
+  display: none;
+}
+
+.weather-layout.is-error .current,
+.weather-layout.is-error .forecast {
+  visibility: hidden;
+}
+
+body.is-search-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.search-box {
+  position: relative;
+}
+
+.weather-error__retry {
+  padding: var(--retry-padding-block) var(--retry-padding-inline);
+  border: 1px solid var(--retry-border);
+  border-radius: var(--retry-radius);
+  background: var(--retry-bg);
+  color: var(--retry-text-color);
+  font-family: inherit;
+  font-size: var(--retry-font-size);
+  font-weight: var(--retry-font-weight);
+  cursor: pointer;
+  transition: background var(--retry-transition);
+}
+
+.weather-error__retry:hover {
+  background: var(--retry-hover-bg);
 }

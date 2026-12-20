@@ -67,6 +67,17 @@
 
     <main>
       <div class="weather-layout">
+        <div class="loading" hidden>
+          <img src="./img/icon/loding.svg" alt="در حال بارگذاری" />
+        </div>
+
+        <div class="weather-error" hidden>
+          <p>دریافت اطلاعات ناموفق بود!</p>
+          <p>لطفاً اتصال اینترنت خود را بررسی کنید.</p>
+          <button type="button" id="retry-button" class="weather-error__retry">
+            تلاش مجدد
+          </button>
+        </div>
         <section class="current">
           <img
             class="current__icon"
