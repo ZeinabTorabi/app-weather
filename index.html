@@ -35,6 +35,28 @@
           </svg>
         </div>
 
+        <button
+          type="button"
+          class="search-box__submit"
+          id="search-submit"
+          aria-label="جست‌وجو"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#55b8d0"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m13 5 7 7-7 7" />
+          </svg>
+        </button>
+
         <input
           class="search-box__input"
           type="search"
@@ -43,6 +65,15 @@
           placeholder="نام شهر را وارد کنید"
           aria-label="انتخاب شهر"
         />
+
+        <button
+          type="button"
+          class="search-box__close"
+          id="close-city-search"
+          aria-label="بستن جست‌وجوی شهر"
+        >
+          ×
+        </button>
 
         <div id="city-list" hidden>
           <button type="button" data-city-index="0">
@@ -62,7 +93,7 @@
         </div>
       </div>
 
-      <p class="top-bar__date">سه‌شنبه ۱۴ شهریور</p>
+      <p class="top-bar__date" id="current-date"></p>
     </header>
 
     <main>
