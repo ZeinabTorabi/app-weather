@@ -77,7 +77,7 @@ function getForecastIcon(code) {
   }
 
   if (code >= 61 && code <= 67) {
-    return "./img/icon/Sun cloud mid rain.svg";
+    return "./img/icon/SunCloudMidRain.svg";
   }
 
   if (code >= 71 && code <= 77) {
